@@ -56,7 +56,7 @@ public class MirroringRouteBuilder extends RouteBuilder {
                     .uri(URI.create("https://api.github.com/users/" + githubUsername + "/repos"))
             .build();
             var response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            var mapList = (List<Map>) objectMapper.readValue(response.body(), List.class);
+            var mapList = objectMapper.readValue(response.body(), List<Map<String, Object>>.class);
             mapList.forEach(map -> {
                 var name = map.get("name");
                 repositories.add((String) name);
