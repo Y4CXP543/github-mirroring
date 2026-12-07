@@ -163,16 +163,11 @@ public class MirroringRouteBuilder extends RouteBuilder {
         log.info("Work on {} (fast-export, git-crypto)", originRepository);
 
         var last = executeResult.get(1);
-<<<<<<< HEAD
-        if (last.waitFor() != 0) {
-            throw new RuntimeException("   ERR");
-=======
         var exitCode = last.waitFor();
         if (exitCode != 0) {
             log.error("git-crypto process failed with exit code: {}, working dir: {}, encrypted file: {}", 
                     exitCode, originRepository.getAbsolutePath(), encryptedFile.getAbsolutePath());
             throw new RuntimeException("git-crypto failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (init)", originRepository);
@@ -183,12 +178,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("ERR");
-=======
             log.error("git init failed with exit code: {}", exitCode);
             throw new RuntimeException("git init failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (fast-import)", originRepository);
@@ -201,12 +192,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("   ERR");
-=======
             log.error("git fast-import failed with exit code: {}", exitCode);
             throw new RuntimeException("git fast-import failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (restore --staged)", originRepository);
@@ -217,12 +204,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("   ERR");
-=======
             log.error("git restore --staged failed with exit code: {}", exitCode);
             throw new RuntimeException("git restore --staged failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (restore)", originRepository);
@@ -233,12 +216,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("   ERR");
-=======
             log.error("git restore failed with exit code: {}", exitCode);
             throw new RuntimeException("git restore failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (gc)", originRepository);
@@ -249,12 +228,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("   ERR");
-=======
             log.error("git gc failed with exit code: {}", exitCode);
             throw new RuntimeException("git gc failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
 
         log.info("Work on {} (remote add)", originRepository);
@@ -265,12 +240,8 @@ public class MirroringRouteBuilder extends RouteBuilder {
                 .start()
                 .waitFor();
         if (exitCode != 0) {
-<<<<<<< HEAD
-            throw new RuntimeException("   ERR");
-=======
             log.error("git remote add failed with exit code: {}", exitCode);
             throw new RuntimeException("git remote add failed with exit code: " + exitCode);
->>>>>>> fa37066 (Fix ERROR logging in github-mirroring cryptoBlobs)
         }
         return encryptedRepositoryDir;
     }
